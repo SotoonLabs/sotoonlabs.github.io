@@ -1,0 +1,162 @@
+/* SOTOON Labs: one stylesheet, no build step.
+   Colours: white page, black text, two greys, thin rules. Change them here only.
+   Alignment rule: every block starts on the left edge of .container; nothing is indented or put in a side column. */
+:root {
+  --ink: #111111;
+  --muted: #5f5f5f;     /* secondary text: 6.4:1 on white */
+  --rule: #d9d9d9;      /* dividing lines */
+  --paper: #ffffff;
+  --measure: 42rem;     /* longest line of body text */
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --space: clamp(4rem, 9vw, 6.5rem);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, address { margin: 0; }
+address { font-style: normal; }
+strong { font-weight: 600; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--muted); }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  background: var(--paper);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ink);
+}
+.skip-link:focus { left: 0.5rem; z-index: 10; }
+
+/* Header: logo and name on the left edge, links on the right, all on one centre line */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  min-height: 4rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.brand-mark { display: block; width: auto; height: 1.85rem; }
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+.nav-links a { color: var(--muted); text-decoration: none; }
+.nav-links a:hover { color: var(--ink); }
+
+/* Home */
+.hero { padding: clamp(5rem, 13vw, 9rem) 0 var(--space); }
+h1 {
+  max-width: 16ch;
+  font-size: clamp(2.5rem, 6.5vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.lead {
+  max-width: var(--measure);
+  margin-top: 1.75rem;
+  color: var(--muted);
+  font-size: clamp(1.125rem, 2vw, 1.3125rem);
+  line-height: 1.5;
+}
+.cta { margin-top: 2.25rem; font-weight: 500; }
+
+/* Sections: a thin rule on top; label, heading and text stacked on the same left edge */
+.section { border-top: 1px solid var(--rule); padding: var(--space) 0; }
+.label {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+h2:not(.label) {
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.text { max-width: var(--measure); }
+h2 + .text, .text + .text { margin-top: 1rem; }
+
+/* Services: three columns with tops on one line (one column on small screens) */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem var(--gutter);
+}
+.columns h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.65; }
+.columns p { margin-top: 0.35rem; color: var(--muted); max-width: 22rem; }
+
+/* Contact */
+.contact { margin-top: 2rem; line-height: 1.8; color: var(--muted); }
+.email { color: var(--ink); font-size: clamp(1.25rem, 2.5vw, 1.5rem); font-weight: 500; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--rule); padding: 2.5rem 0; color: var(--muted); font-size: 0.9375rem; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+.small { font-size: 0.8125rem; }
+.footer-end { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
+.footer-links { display: flex; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.footer-links a { text-decoration: none; }
+.footer-links a:hover { color: var(--ink); }
+@media (max-width: 520px) { .footer-end { align-items: flex-start; } }
+
+@media (max-width: 760px) {
+  .columns { grid-template-columns: 1fr; gap: 1.5rem; }
+  /* the header wraps to two lines here: stop a little higher so it does not cover the section label */
+  .section[id] { scroll-margin-top: 3rem; }
+}
